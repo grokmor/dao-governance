@@ -1,0 +1,8 @@
+node_modules/
+artifacts/
+cache/
+.local/
+web/deployment.json
+__pycache__/
+.DS_Store
+*.zip
