@@ -1,0 +1,11 @@
+{
+  "name": "dao-voting",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/start.js"
+  },
+  "dependencies": { "ethers": "6.17.0" },
+  "devDependencies": { "hardhat": "3.21.2", "solc": "0.8.28" }
+}

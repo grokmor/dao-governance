@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAO Voting</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>DAO Voting</h1>
+      <label for="member">Member</label>
+      <select id="member" disabled></select>
+    </header>
+    <section>
+      <h2>New proposal</h2>
+      <form id="create">
+        <input id="title" placeholder="For example: build a new feature" aria-label="Proposal title" maxlength="120" required>
+        <label for="strategy">Voting strategy</label>
+        <select id="strategy">
+          <option value="0">Token-weighted</option>
+          <option value="1">One member, one vote</option>
+          <option value="2">Quadratic</option>
+          <option value="3">Delegated</option>
+        </select>
+        <p id="hint"></p>
+        <button type="submit" disabled>Create</button>
+      </form>
+    </section>
+    <h2>Proposals</h2>
+    <p class="muted">Voting lasts 60 seconds. Results update automatically.</p>
+    <p id="message" role="status" aria-live="polite">Connecting…</p>
+    <div id="proposals"></div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
