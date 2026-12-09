@@ -79,7 +79,8 @@ try {
   run(node, ["node_modules/hardhat/dist/src/cli.js", "node", "--hostname", "127.0.0.1", "--port", String(rpcPort)], true);
   await waitReady(env.DAO_RPC_URL, true);
   await run(node, ["scripts/deploy.js"]);
-  run("python3", ["server.py"], true);
+  const pythonCommand = process.platform === "win32" ? "python" : "python3";
+  run(pythonCommand, ["server.py"], true);
   await waitReady(`http://127.0.0.1:${webPort}`);
   console.log(`Open http://127.0.0.1:${webPort}\nStop: Ctrl+C`);
 } catch (error) {
