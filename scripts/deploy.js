@@ -11,7 +11,7 @@ try {
   const dao = await new ContractFactory(artifact.abi, artifact.bytecode, await provider.getSigner(0)).deploy(members, { value: parseEther("10") });
   await dao.waitForDeployment();
   await writeFile("web/deployment.json", JSON.stringify({
-    rpcUrl, address: await dao.getAddress(), abi: artifact.abi, members,
+    rpcUrl: process.env.DAO_PUBLIC_RPC_URL || rpcUrl, address: await dao.getAddress(), abi: artifact.abi, members,
     token: await dao.governanceToken(), tokenAbi: tokenArtifact.abi,
   }, null, 2));
 } finally {

@@ -72,8 +72,10 @@ try {
     await run("npm", ["ci", "--cache", ".local/npm-cache", "--no-audit", "--no-fund"]);
   }
   await run(node, ["node_modules/hardhat/dist/src/cli.js", "compile"]);
-  const rpcPort = await freePort(8545);
-  const webPort = await freePort(3000);
+  const rpcPort = await freePort(Number(process.env.DAO_RPC_PORT || 8545));
+  const webPort = await freePort(Number(process.env.DAO_WEB_PORT || 3000));
+  if (process.env.DAO_RPC_PORT && rpcPort !== Number(process.env.DAO_RPC_PORT)) throw new Error("The configured RPC port is already in use");
+  if (process.env.DAO_WEB_PORT && webPort !== Number(process.env.DAO_WEB_PORT)) throw new Error("The configured web port is already in use");
   env.DAO_RPC_URL = `http://127.0.0.1:${rpcPort}`;
   env.DAO_WEB_PORT = String(webPort);
   run(node, ["node_modules/hardhat/dist/src/cli.js", "node", "--hostname", "127.0.0.1", "--port", String(rpcPort)], true);

@@ -1,4 +1,4 @@
-import { JsonRpcProvider, BrowserProvider, Contract, ZeroAddress, formatEther, parseEther, isAddress } from "/ethers.js";
+import { JsonRpcProvider, BrowserProvider, Contract, ZeroAddress, formatEther, parseEther, isAddress } from "./ethers.js";
 
 const $ = selector => document.querySelector(selector);
 const escape = text => String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -187,7 +187,7 @@ $("#transfer").onsubmit = event => {
 
 async function init() {
   controls(true);
-  const response = await fetch("/deployment.json", { cache: "no-store" });
+  const response = await fetch("./deployment.json", { cache: "no-store" });
   if (!response.ok) throw new Error("Start the project with npm start.");
   config = await response.json();
   provider = new JsonRpcProvider(config.rpcUrl, undefined, { cacheTimeout: -1 });
