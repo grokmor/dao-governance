@@ -12,6 +12,23 @@
       <h1>DAO Voting</h1>
       <label for="member">Member</label>
       <select id="member" disabled></select>
+      <button id="wallet" type="button" disabled>Connect wallet</button>
+      <p id="account" class="muted"></p>
+      <p>Treasury: <strong id="treasury">…</strong> ETH</p>
+      <details>
+        <summary>GOV and wallet details</summary>
+        <p>Chain ID: 31337 · RPC: <code id="rpc"></code></p>
+        <p>DAO: <code id="dao-address"></code></p>
+        <p>GOV token: <code id="token-address"></code></p>
+        <form id="transfer">
+          <label for="transfer-to">Transfer GOV to</label>
+          <input id="transfer-to" list="member-addresses" placeholder="0x…" required>
+          <datalist id="member-addresses"></datalist>
+          <label for="transfer-amount">GOV amount</label>
+          <input id="transfer-amount" type="number" min="1" step="1" value="1" required>
+          <button type="submit" disabled>Transfer GOV</button>
+        </form>
+      </details>
     </header>
     <section>
       <h2>New proposal</h2>
@@ -25,6 +42,13 @@
           <option value="3">Delegated</option>
         </select>
         <p id="hint"></p>
+        <label><input id="funding" type="checkbox"> Request treasury funding</label>
+        <div id="funding-fields" hidden>
+          <label for="recipient">Payment recipient</label>
+          <input id="recipient" placeholder="0x…">
+          <label for="amount">Amount in ETH</label>
+          <input id="amount" type="number" min="0.001" step="0.001" value="0.5">
+        </div>
         <button type="submit" disabled>Create</button>
       </form>
     </section>
