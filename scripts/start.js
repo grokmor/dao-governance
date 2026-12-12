@@ -67,7 +67,7 @@ async function waitReady(url, rpc = false) {
 
 try {
   const node = process.execPath;
-  if (["hardhat", "ethers", "solc"].some(name => !existsSync(new URL(`../node_modules/${name}/package.json`, import.meta.url)))) {
+  if (["hardhat", "ethers", "solc", "@openzeppelin/contracts"].some(name => !existsSync(new URL(`../node_modules/${name}/package.json`, import.meta.url)))) {
     console.log("Installing dependencies…");
     await run("npm", ["ci", "--cache", ".local/npm-cache", "--no-audit", "--no-fund"]);
   }
